@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Will you be my Valentine?</title>
+  <script src="https://cdn.jsdelivr.net"></script>
+  <style>
+    /* MICHAEL KORS INSPIRED PALETTE: Gold, Black, Soft Pink */
+    :root {
+      --bg1: #fdf0d5; /* Soft cream/gold base */
+      --bg2: #f0e6d6; /* Lighter cream */
+      --card: rgba(255, 255, 255, 0.95);
+      --yes: #d4af37; /* Gold accent */
+      --yesHover: #b89d31; /* Darker gold */
+      --accent: #1a1a1a; /* Deep black for text */
+      --noBtn: #f2f2f2;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      padding: 3rem;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 450px;
+      z-index: 10;
+    }
+
+    /* Z FLIP STYLE VISUAL (Minimalist lines) */
+    .boba-character { display: none; /* Hiding the boba, keeping design sleek */ }
+
+    .mk-style-visual {
+      width: 150px;
+      height: auto;
+      margin-bottom: 20px;
+      border: 3px solid var(--accent);
+      border-radius: 15px; /* Represents a folded Z Flip */
+      padding: 10px;
+      background: #eee;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin: 0 auto 20px;
+    }
+    .mk-style-visual div {
+        height: 10px;
+        background: var(--yes); /* Gold accent stripe */
+        margin-bottom: 5px;
+    }
+
+
+    h1 {
+      color: var(--accent);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-container {
+      position: relative;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    #yesBtn {
+      background-color: var(--yes);
+      color: var(--accent); /* Gold button, dark text */
+      z-index: 2;
+    }
+
+    #noBtn {
+      background-color: var(--noBtn);
+      color: #333;
+      position: relative;
+    }
+
+    @keyframes jitter {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(2px, -2px); }
+      50% { transform: translate(-2px, 2px); }
+      100% { transform: translate(0,0); }
+    }
+    .jitter { animation: jitter 0.1s infinite; }
+
+    #result { display: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:100;"></canvas>
+
+  <div class="card" id="mainCard">
+    <!-- MK/Z FLIP AESTHETIC VISUAL -->
+    <div class="mk-style-visual">
+        <div></div><div></div><div></div>
+    </div>
+    
+    <h1>Will you be my Valentine?</h1>
+    <p style="color:var(--accent); opacity:0.7;">(Styled like your favorite dashboard)</p>
+    
+    <div class="btn-container" id="btnContainer">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;">
+    <h1 style="color:var(--yes);">YAY! ❤️</h1>
+    <p>We can celebrate with a new MK bag and designing dashboards!</p>
+    <!-- Replace the Giphy link with something more MK/Z-Flip if desired, current one stays as a generic win -->
+    <img src="https://media.giphy.com" width="100%" style="border-radius:15px">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const mainCard = document.getElementById('mainCard');
+    const resultCard = document.getElementById('resultCard');
+    let scale = 1;
+
+    // RUN AWAY LOGIC (uses fixed positioning now for more drama)
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20; // stay within view
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+      
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.classList.add('jitter');
+      
+      // Make Yes button bigger
+      scale += 0.2;
+      yesBtn.style.transform = `scale(${scale})`;
+    }
+
+    // SUCCESS LOGIC
+    yesBtn.addEventListener('click', () => {
+      mainCard.classList.add('hidden');
+      resultCard.style.display = 'block';
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        // Using gold and black for confetti colors
+        colors: ['#d4af37', '#1a1a1a', '#FFFFFF', '#ee9ca7'],
+        origin: { y: 0.6 }
+      });
+    });
+  </script>
+</body>
+</html>
